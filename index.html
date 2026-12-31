@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Zayrika × MaAngo · Something amazing is coming soon</title>
+  <meta name="description" content="Zayrika Foods, built with MaAngo Tech Labs. Fresh chicken, mutton and more. Something amazing is coming soon." />
+  <meta name="theme-color" content="#802421" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <meta property="og:title" content="MaAngo × Zayrika · Coming Soon" />
+  <meta property="og:description" content="Freshness You Can Taste. Something amazing is coming soon." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --maroon: #802421;
+      --yolk: #EFAF42;
+      --ember: #E7651C;
+      --smokey: #321C15;
+      --cream: #FFF4DB;
+      --white: #FFFFFF;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body {
+      font-family: 'Poppins', system-ui, sans-serif;
+      color: var(--cream);
+      background: var(--smokey);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ---------- Background layers ---------- */
+    .stage {
+      position: relative;
+      min-height: 100svh;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      grid-template-columns: minmax(0, 1fr);
+      isolation: isolate;
+      overflow: hidden;
+      background:
+        radial-gradient(120% 90% at 50% 40%, #9a2c27 0%, var(--maroon) 38%, #5a1a17 72%, var(--smokey) 100%);
+    }
+    .pattern {
+      position: absolute; inset: -20%;
+      z-index: -3;
+      background-image: url("assets/smile-o-white.svg");
+      background-size: 96px 96px;
+      opacity: .035;
+      animation: drift 60s linear infinite;
+      transform: translate3d(var(--px, 0), var(--py, 0), 0);
+    }
+    @keyframes drift {
+      from { background-position: 0 0; }
+      to   { background-position: 480px 240px; }
+    }
+    .glow {
+      position: absolute; z-index: -2;
+      width: 70vmax; height: 70vmax;
+      left: 50%; top: 42%;
+      translate: -50% -50%;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(239,175,66,.28) 0%, rgba(231,101,28,.10) 35%, transparent 65%);
+      filter: blur(20px);
+      animation: breathe 7s ease-in-out infinite;
+    }
+    @keyframes breathe {
+      0%, 100% { transform: scale(.92); opacity: .75; }
+      50%      { transform: scale(1.06); opacity: 1; }
+    }
+    .grain {
+      position: absolute; inset: 0; z-index: -1; pointer-events: none;
+      opacity: .12; mix-blend-mode: overlay;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* ---------- Top bar ---------- */
+    header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: clamp(18px, 3vw, 32px) clamp(20px, 5vw, 64px);
+      font-size: 12px; font-weight: 600; letter-spacing: .28em; text-transform: uppercase;
+      color: rgba(255,244,219,.7);
+    }
+    header .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--yolk); margin-right: 10px; box-shadow: 0 0 0 0 rgba(239,175,66,.6); animation: ping 2s ease-out infinite; vertical-align: middle; }
+    @keyframes ping { to { box-shadow: 0 0 0 12px rgba(239,175,66,0); } }
+    header .hindi { letter-spacing: .08em; text-transform: none; font-size: 14px; }
+
+    /* ---------- Hero ---------- */
+    main {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center;
+      padding: 0 20px 28px;
+      gap: clamp(14px, 2.4vh, 26px);
+    }
+
+    /* Smiling O with steam */
+    .bowl { position: relative; width: clamp(80px, 9vw, 112px); margin-top: 18px; aspect-ratio: 1; }
+    .bowl img { width: 100%; height: 100%; display: block; filter: drop-shadow(0 18px 30px rgba(0,0,0,.35)); animation: bob 4s ease-in-out infinite; }
+    @keyframes bob { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-6px) } }
+    .steam { position: absolute; left: 50%; bottom: 86%; width: 80px; height: 70px; translate: -50% 0; pointer-events: none; }
+    .steam span {
+      position: absolute; bottom: 0; width: 6px; height: 34px; border-radius: 6px;
+      background: linear-gradient(to top, rgba(255,244,219,.55), transparent);
+      filter: blur(3px);
+      opacity: 0;
+      animation: steam 3.2s ease-in infinite;
+    }
+    .steam span:nth-child(1) { left: 22px; animation-delay: 0s; }
+    .steam span:nth-child(2) { left: 37px; animation-delay: 1.1s; height: 44px; }
+    .steam span:nth-child(3) { left: 52px; animation-delay: 2.1s; }
+    @keyframes steam {
+      0%   { transform: translateY(10px) scaleY(.6) skewX(0); opacity: 0; }
+      25%  { opacity: 1; }
+      100% { transform: translateY(-34px) scaleY(1.2) skewX(12deg); opacity: 0; }
+    }
+
+    /* Collab lockup */
+    .lockup {
+      display: flex; align-items: center; justify-content: center;
+      gap: clamp(14px, 2.6vw, 34px);
+      flex-wrap: wrap;
+    }
+    .lockup img { display: block; height: auto; }
+    .lockup .maango { width: clamp(130px, 15vw, 210px); }
+    .lockup .zayrika { width: clamp(170px, 20vw, 290px); }
+    .x {
+      position: relative;
+      width: clamp(34px, 3.6vw, 48px); aspect-ratio: 1;
+      display: grid; place-items: center;
+    }
+    .x::before, .x::after {
+      content: ""; position: absolute; width: 100%; height: 4px; border-radius: 4px;
+      background: var(--yolk);
+    }
+    .x::before { transform: rotate(45deg); }
+    .x::after  { transform: rotate(-45deg); }
+
+    h1 {
+      font-weight: 800;
+      font-size: clamp(38px, 6.4vw, 92px);
+      line-height: 1.12;
+      letter-spacing: -.035em;
+      color: var(--white);
+      max-width: none;
+      text-wrap: balance;
+    }
+    h1 .amazing { position: relative; color: var(--yolk); white-space: nowrap; }
+    h1 .amazing svg {
+      position: absolute; left: 4%; right: 4%; width: 92%; bottom: -.14em; height: .26em; overflow: visible;
+    }
+    h1 .amazing path {
+      fill: none; stroke: var(--yolk); stroke-width: 7; stroke-linecap: round;
+      stroke-dasharray: 520; stroke-dashoffset: 520;
+      animation: draw 1.1s 1.6s cubic-bezier(.65,0,.35,1) forwards;
+    }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+    h1 .word { display: inline-block; }
+
+    .sub {
+      max-width: 46ch;
+      font-size: clamp(15px, 1.35vw, 18px);
+      line-height: 1.65;
+      color: rgba(255,244,219,.82);
+    }
+    .sub strong { color: var(--cream); font-weight: 600; }
+    .tagline {
+      font-size: 12px; font-weight: 600; letter-spacing: .42em; text-transform: uppercase;
+      color: var(--yolk);
+    }
+
+    .socials { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+    .chip {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 12px 20px; border-radius: 999px;
+      font-size: 13px; font-weight: 600; letter-spacing: .06em;
+      color: var(--cream); text-decoration: none;
+      border: 1.5px solid rgba(255,244,219,.28);
+      background: rgba(50,28,21,.25);
+      backdrop-filter: blur(6px);
+      transition: background .25s, border-color .25s, color .25s, transform .25s;
+    }
+    .chip:hover { background: var(--yolk); border-color: var(--yolk); color: var(--maroon); transform: translateY(-2px); }
+    .chip svg { width: 16px; height: 16px; }
+
+    /* ---------- Ticker ---------- */
+    .ticker {
+      background: var(--yolk); color: var(--maroon);
+      overflow: hidden; white-space: nowrap;
+      border-top: 2px solid rgba(50,28,21,.15);
+      transform: rotate(-1.2deg) scale(1.03);
+      margin-bottom: 26px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.25);
+    }
+    .ticker .track { display: inline-flex; animation: marquee 32s linear infinite; }
+    .ticker span {
+      display: inline-flex; align-items: center; gap: 22px;
+      padding: 14px 22px 14px 0;
+      font-weight: 800; font-size: clamp(14px, 1.5vw, 18px); letter-spacing: .14em; text-transform: uppercase;
+    }
+    .ticker span img { width: 22px; height: 22px; }
+    @keyframes marquee { to { transform: translateX(-50%); } }
+
+    footer {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px 20px;
+      padding: 0 clamp(20px, 5vw, 64px) 22px;
+      font-size: 12px; color: rgba(255,244,219,.55); letter-spacing: .06em;
+    }
+    footer a { color: inherit; text-decoration: none; border-bottom: 1px solid rgba(255,244,219,.25); }
+    footer a:hover { color: var(--yolk); border-color: var(--yolk); }
+
+    /* ---------- Entrance choreography ---------- */
+    .rise { opacity: 0; transform: translateY(24px); animation: rise .9s cubic-bezier(.2,.8,.2,1) forwards; }
+    @keyframes rise { to { opacity: 1; transform: none; } }
+    .d1 { animation-delay: .1s } .d2 { animation-delay: .35s } .d3 { animation-delay: .6s }
+    .d4 { animation-delay: .85s } .d5 { animation-delay: 1.1s } .d6 { animation-delay: 1.35s }
+    .lockup .x { opacity: 0; animation: spinIn .9s .7s cubic-bezier(.34,1.56,.64,1) forwards; }
+    @keyframes spinIn { from { opacity: 0; transform: rotate(-180deg) scale(.2); } to { opacity: 1; transform: none; } }
+
+    @media (max-width: 640px) {
+      header .hindi { display: none; }
+      .lockup { flex-direction: column; gap: 12px; }
+      .x { width: 28px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; animation-delay: 0s !important; }
+      .pattern { transform: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="pattern" aria-hidden="true"></div>
+    <div class="glow" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+
+    <header class="rise d1">
+      <div><span class="dot"></span>Launching Soon</div>
+      <div class="hindi">ज़ायरीका · zai-REE-kah</div>
+    </header>
+
+    <main>
+      <div class="bowl rise d1" aria-hidden="true">
+        <div class="steam"><span></span><span></span><span></span></div>
+        <img src="assets/smile-o-white.svg" alt="" />
+      </div>
+
+      <div class="lockup rise d2" role="img" aria-label="MaAngo times Zayrika">
+        <img class="maango" src="assets/maango-wordmark.png" alt="MaAngo" />
+        <span class="x" aria-hidden="true"></span>
+        <img class="zayrika" src="assets/zayrika-wordmark-white.svg" alt="Zayrika" />
+      </div>
+
+      <h1 class="rise d3">
+        Something <span class="amazing">amazing<svg viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true"><path d="M8 8 Q150 62 292 8" /></svg></span><br />is coming soon.
+      </h1>
+
+      <p class="tagline rise d4">Freshness You Can Taste</p>
+
+      <p class="sub rise d5">
+        Fresh chicken, tender mutton and more, cut today and brought to your door.
+        <strong>Zayrika Foods</strong> and <strong>MaAngo Tech Labs</strong> are cooking up a whole new way to bring home flavour.
+      </p>
+
+      <div class="socials rise d6">
+        <a class="chip" href="https://instagram.com/zayrikafoods" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+          @zayrikafoods
+        </a>
+        <a class="chip" href="https://www.zayrika.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>
+          zayrika.com
+        </a>
+      </div>
+    </main>
+
+    <div>
+      <div class="ticker" aria-hidden="true">
+        <div class="track" id="track"></div>
+      </div>
+      <footer>
+        <span>© 2027 Zayrika Foods. All rights reserved.</span>
+        <span>Crafted by <a href="https://maangotech.in" target="_blank" rel="noopener">MaAngo Tech Labs</a></span>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    // Ticker: build one set, duplicate it for a seamless loop
+    const items = ['Fresh Chicken', 'Tender Mutton', 'Farm Eggs', 'Cut Today', 'Delivered Chilled', 'Coming Soon'];
+    const icon = '<img src="assets/favicon.svg" alt="">';
+    const set = items.map(t => `<span>${t} ${icon}</span>`).join('');
+    document.getElementById('track').innerHTML = set.repeat(4);
+
+    // Gentle parallax on the Smiling O pattern
+    const pattern = document.querySelector('.pattern');
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      addEventListener('pointermove', e => {
+        const x = (e.clientX / innerWidth - .5) * -30;
+        const y = (e.clientY / innerHeight - .5) * -30;
+        pattern.style.setProperty('--px', x + 'px');
+        pattern.style.setProperty('--py', y + 'px');
+      });
+    }
+  </script>
+</body>
+</html>
