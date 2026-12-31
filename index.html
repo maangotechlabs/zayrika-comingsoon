@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Zayrika × MaAngo · Something amazing is coming soon</title>
   <meta name="description" content="Zayrika Foods, built with MaAngo Tech Labs. Fresh chicken, mutton and more. Something amazing is coming soon." />
   <meta name="theme-color" content="#802421" />
@@ -218,10 +218,58 @@
     .lockup .x { opacity: 0; animation: spinIn .9s .7s cubic-bezier(.34,1.56,.64,1) forwards; }
     @keyframes spinIn { from { opacity: 0; transform: rotate(-180deg) scale(.2); } to { opacity: 1; transform: none; } }
 
+    /* ---------- Mobile ---------- */
     @media (max-width: 640px) {
+      .pattern { background-size: 64px 64px; }
+      .glow { width: 120vw; height: 120vw; top: 38%; }
+
+      header { justify-content: center; padding: 18px 20px 4px; font-size: 10.5px; letter-spacing: .3em; }
+      header > div:first-child {
+        padding: 8px 14px; border-radius: 999px;
+        background: rgba(50,28,21,.3); border: 1px solid rgba(255,244,219,.18);
+      }
       header .hindi { display: none; }
-      .lockup { flex-direction: column; gap: 12px; }
-      .x { width: 28px; }
+
+      main { gap: 18px; padding: 8px 22px 24px; }
+      .bowl { width: 76px; margin-top: 22px; }
+      .steam { transform: scale(.75); transform-origin: bottom center; }
+
+      .lockup { flex-wrap: nowrap; gap: 14px; }
+      .lockup .maango { width: 34vw; max-width: 132px; }
+      .lockup .zayrika { width: 40vw; max-width: 160px; }
+      .x { width: 20px; }
+      .x::before, .x::after { height: 3px; }
+
+      h1 { font-size: clamp(30px, 9.4vw, 46px); line-height: 1.1; letter-spacing: -.03em; }
+      h1 .amazing { display: inline-block; font-size: 1.32em; line-height: 1.05; padding-bottom: .16em; }
+      h1 .amazing svg { bottom: -.16em; height: .22em; }
+      h1 .amazing path { stroke-width: 9; }
+
+      .tagline { font-size: 10.5px; letter-spacing: .32em; }
+      .sub { font-size: 14.5px; line-height: 1.6; max-width: 34ch; }
+
+      .socials { gap: 10px; width: 100%; flex-wrap: nowrap; }
+      .chip { flex: 1 1 0; justify-content: center; padding: 12px 10px; font-size: 12.5px; letter-spacing: .02em; min-height: 46px; }
+
+      .ticker { transform: rotate(-2deg) scale(1.06); margin-bottom: 20px; }
+      .ticker .track { animation-duration: 24s; }
+      .ticker span { padding: 11px 16px 11px 0; gap: 16px; font-size: 13px; }
+      .ticker span img { width: 18px; height: 18px; }
+
+      footer { flex-direction: column; justify-content: center; text-align: center; gap: 6px; font-size: 11px; padding-bottom: max(18px, env(safe-area-inset-bottom)); }
+    }
+    /* Short phones (e.g. iPhone SE) */
+    @media (max-width: 640px) and (max-height: 720px) {
+      header { padding-top: 14px; }
+      main { gap: 11px; padding-bottom: 14px; }
+      .bowl { width: 56px; margin-top: 14px; }
+      .ticker { margin-bottom: 14px; }
+      .chip { min-height: 42px; padding: 10px; }
+      h1 { font-size: clamp(28px, 8.8vw, 40px); }
+      .sub { font-size: 13.5px; }
+    }
+    @media (max-width: 340px) {
+      .socials { flex-direction: column; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; animation-delay: 0s !important; }
