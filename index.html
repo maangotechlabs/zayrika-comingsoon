@@ -258,6 +258,13 @@
 
       footer { flex-direction: column; justify-content: center; text-align: center; gap: 6px; font-size: 11px; padding-bottom: max(18px, env(safe-area-inset-bottom)); }
     }
+    /* Short desktop / laptop windows */
+    @media (min-width: 641px) and (max-height: 820px) {
+      main { gap: 14px; padding-bottom: 18px; }
+      .bowl { width: 84px; margin-top: 8px; }
+      h1 { font-size: clamp(38px, 5.8vw, 80px); }
+      .ticker { margin-bottom: 18px; }
+    }
     /* Short phones (e.g. iPhone SE) */
     @media (max-width: 640px) and (max-height: 720px) {
       header { padding-top: 14px; }
